@@ -1,0 +1,113 @@
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
+import { loginDto } from './dto/loginDto';
+import { DatabaseService } from 'src/database/database.service';
+import * as bcrypt from 'bcryptjs';
+import { JwtService } from '@nestjs/jwt';
+import { OTPService } from 'src/otp/otp.service';
+
+@Injectable()
+export class AuthService {
+  constructor(
+    private readonly databaseService: DatabaseService,
+    private readonly otpService: OTPService,
+    private readonly jwtService: JwtService,
+  ) {}
+
+  async login(loginDto: loginDto) {
+    try {
+      const { email, password, otp } = loginDto;
+      const user = await this.databaseService.user.findUnique({
+        where: {
+          email,
+        },
+      });
+      if (!user) {
+        throw new UnauthorizedException('User does not exist');
+      }
+
+      const isPasswordMatch = await bcrypt.compare(password, user.password);
+      if (!isPasswordMatch)
+        throw new UnauthorizedException('Password does not match');
+
+      if (user.accountStatus === 'UNVERIFIED') {
+        if (!otp) {
+          return {
+            message:
+              'Your account is not verified, Please provide your otp to verify',
+          };
+        } else {
+          await this.verifyToken(user.id, otp);
+        }
+      }
+
+      const payload = { id: user.id, email: user.email };
+      const accessToken = this.jwtService.sign(payload);
+
+      return {
+        accessToken,
+        userId: user.id,
+        email: user.email,
+      };
+    } catch (error) {
+      if (
+        error instanceof UnauthorizedException ||
+        error instanceof BadRequestException
+      ) {
+        throw error;
+      }
+      throw new BadRequestException('Login Failed ');
+    }
+  }
+
+  async resetPassword(token: string, newPassword: string) {
+    const userId = this.otpService.validateResetToken(token);
+    const user = await this.databaseService.user.findUnique({
+      where: {
+        id: userId,
+      },
+    });
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    const newPasswordHashed = await bcrypt.hash(newPassword, 10);
+
+    await this.databaseService.user.update({
+      where: {
+        id: userId,
+      },
+      data: {
+        password: newPasswordHashed,
+      },
+    });
+
+    return 'Password is successfully changed';
+  }
+
+  async verifyToken(userId: string, token?: string): Promise<void> {
+    await this.otpService.validateOtp(userId, token);
+
+    const user = await this.databaseService.user.findUnique({
+      where: { id: userId },
+    });
+
+    if (!user) {
+      throw new UnauthorizedException('User not found');
+    }
+
+    await this.databaseService.user.update({
+      where: {
+        id: user.id,
+      },
+      data: {
+        accountStatus: 'VERIFIED',
+      },
+    });
+    return;
+  }
+}

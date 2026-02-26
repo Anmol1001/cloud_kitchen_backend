@@ -1,0 +1,39 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String        @id @default(uuid())
+  email         String        @unique
+  password      String
+  accountStatus AccountStatus @default(UNVERIFIED)
+  otps          Otp[]
+}
+
+enum AccountStatus {
+  VERIFIED
+  UNVERIFIED
+}
+
+model Otp {
+  id     String @id @default(uuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  token String
+  type  OTPType
+
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+enum OTPType {
+  OTP
+  RESET_PASSWORD
+}
