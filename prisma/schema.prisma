@@ -12,13 +12,46 @@ model User {
   id            String        @id @default(uuid())
   email         String        @unique
   password      String
+  phone         String?
+  name          String?
+  isActive      Boolean       @default(true)
   accountStatus AccountStatus @default(UNVERIFIED)
+  role          Role          @default(CUSTOMER)
   otps          Otp[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  userAddresses UserAddress[]
 }
 
 enum AccountStatus {
   VERIFIED
   UNVERIFIED
+}
+
+enum Role {
+  CUSTOMER
+  STAFF
+  DELIVERY_PARTNER
+  ADMIN
+}
+
+model UserAddress {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  label       Label
+  addressLine String
+  landmark    String?
+  latitude    Float
+  longitude   Float
+  isDefault   Boolean
+  createdAt   DateTime @default(now())
+}
+
+enum Label {
+  HOME
+  WORK
+  OTHER
 }
 
 model Otp {
