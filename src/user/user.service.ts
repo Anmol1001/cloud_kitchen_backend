@@ -1,10 +1,15 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { OTPType, Prisma, User } from 'generated/prisma/client';
 import { DatabaseService } from 'src/database/database.service';
 import * as bcrypt from 'bcryptjs';
 import { OTPService } from 'src/otp/otp.service';
 import { EmailService } from 'src/email/email.service';
 import { ConfigService } from '@nestjs/config';
+import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
 
 @Injectable()
 export class UserService {
@@ -67,5 +72,18 @@ export class UserService {
       },
     });
     return user;
+  }
+
+  async deleteUser(id: string) {
+    try {
+      const userId = await this.databaseService.user.delete({
+        where: { id },
+      });
+      return { message: 'User delete successfully', user: userId };
+    } catch (e) {
+      if (e instanceof PrismaClientKnownRequestError && e.code === 'P2025') {
+        throw new NotFoundException(`User with id ${id} not found`);
+      }
+    }
   }
 }

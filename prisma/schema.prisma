@@ -138,8 +138,8 @@ model RestaurantOperatingHours {
   restaurants  Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
   dayOfWeek    Int
   openTime     String
-  closeTime    Boolean
-  isClosed     String
+  closeTime    String
+  isClosed     Boolean
 
   @@map("restaurant_operating_hours")
 }

@@ -1,4 +1,11 @@
-import { Body, Controller, NotFoundException, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  NotFoundException,
+  Param,
+  Post,
+} from '@nestjs/common';
 import { OTPType, Prisma } from 'generated/prisma/client';
 import { UserService } from './user.service';
 import { RequestTokenDto } from './dto/requestToken.dto';
@@ -42,5 +49,10 @@ export class UserController {
       message:
         'Reset Password link is send successfully. Please check you email',
     };
+  }
+
+  @Delete(':id')
+  async deleteUser(@Param('id') id: string) {
+    return await this.userService.deleteUser(id);
   }
 }

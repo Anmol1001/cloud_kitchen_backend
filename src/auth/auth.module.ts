@@ -5,6 +5,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthController } from './auth.controller';
 import { OtpModule } from 'src/otp/otp.module';
 import { JwtGuard } from './guards/jwt-auth.guard';
+import { UserModule } from 'src/user/user.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { JwtGuard } from './guards/jwt-auth.guard';
       }),
     }),
     OtpModule,
+    UserModule,
   ],
   providers: [AuthService, JwtGuard],
   controllers: [AuthController],

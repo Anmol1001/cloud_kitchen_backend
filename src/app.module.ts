@@ -7,6 +7,7 @@ import { DatabaseModule } from './database/database.module';
 import { UserModule } from './user/user.module';
 import { AuthModule } from './auth/auth.module';
 import { RestaurantOperatingHoursModule } from './restaurant-operating-hours/restaurant-operating-hours.module';
+import { RestaurantModule } from './restaurant/restaurant.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { RestaurantOperatingHoursModule } from './restaurant-operating-hours/res
     UserModule,
     AuthModule,
     RestaurantOperatingHoursModule,
+    RestaurantModule,
   ],
   controllers: [AppController],
   providers: [AppService],

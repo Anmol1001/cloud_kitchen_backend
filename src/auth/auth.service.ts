@@ -9,11 +9,14 @@ import { DatabaseService } from 'src/database/database.service';
 import * as bcrypt from 'bcryptjs';
 import { JwtService } from '@nestjs/jwt';
 import { OTPService } from 'src/otp/otp.service';
+import { UserService } from 'src/user/user.service';
+import { OTPType } from 'generated/prisma/enums';
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly databaseService: DatabaseService,
+    private readonly userService: UserService,
     private readonly otpService: OTPService,
     private readonly jwtService: JwtService,
   ) {}
@@ -21,13 +24,23 @@ export class AuthService {
   async login(loginDto: loginDto) {
     try {
       const { email, password, otp } = loginDto;
-      const user = await this.databaseService.user.findUnique({
+      let user = await this.databaseService.user.findUnique({
         where: {
           email,
         },
       });
       if (!user) {
-        throw new UnauthorizedException('User does not exist');
+        const salt = await bcrypt.genSalt();
+        const hashedPassword = await bcrypt.hash(password, salt);
+        user = await this.databaseService.user.create({
+          data: { email, password: hashedPassword },
+        });
+        await this.userService.emailVerification(user, OTPType.OTP);
+        return {
+          status: 'OTP_REQUIRED',
+          message:
+            'Account created. Please verify your email with the OTP sent.',
+        };
       }
 
       const isPasswordMatch = await bcrypt.compare(password, user.password);
@@ -37,8 +50,9 @@ export class AuthService {
       if (user.accountStatus === 'UNVERIFIED') {
         if (!otp) {
           return {
+            status: 'OTP_REQUIRED',
             message:
-              'Your account is not verified, Please provide your otp to verify',
+              'Your account is not verified. OTP has been resent to your email.',
           };
         } else {
           await this.verifyToken(user.id, otp);
@@ -49,6 +63,7 @@ export class AuthService {
       const accessToken = this.jwtService.sign(payload);
 
       return {
+        status: 'SUCCESS',
         accessToken,
         userId: user.id,
         email: user.email,
