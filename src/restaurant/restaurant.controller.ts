@@ -1,18 +1,29 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
 import { RestaurantService } from './restaurant.service';
-import { Prisma } from 'generated/prisma/client';
+import { CreateRestaurantDto } from './dto/create-restaurant.dto';
+import { UpdateRestaurantDto } from './dto/update-restaurant.dto';
 
 @Controller('restaurant')
 export class RestaurantController {
   constructor(private readonly restaurantService: RestaurantService) {}
 
-  @Post()
-  setRestaurant(@Body() dto: Prisma.RestaurantCreateInput) {
-    return this.restaurantService.setRestaurant(dto);
+  @Get()
+  findAll() {
+    return this.restaurantService.findAll();
   }
 
-  @Get()
-  getRestaurant() {
-    return this.restaurantService.getRestaurant();
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.restaurantService.findOne(id);
+  }
+
+  @Post()
+  create(@Body() dto: CreateRestaurantDto) {
+    return this.restaurantService.create(dto);
+  }
+
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() dto: UpdateRestaurantDto) {
+    return this.restaurantService.update(id, dto);
   }
 }

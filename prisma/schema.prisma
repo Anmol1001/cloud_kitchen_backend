@@ -93,7 +93,7 @@ model Restaurant {
   banner_url               String
   latitude                 Float
   longitude                Float
-  Address                  String
+  address                  String
   isActive                 Boolean                    @default(true)
   isFeatured               Boolean                    @default(false)
   averageRating            Float                      @default(0)
@@ -139,7 +139,7 @@ model RestaurantOperatingHours {
   dayOfWeek    Int
   openTime     String
   closeTime    String
-  isClosed     Boolean
+  isClosed     Boolean    @default(false)
 
   @@map("restaurant_operating_hours")
 }
