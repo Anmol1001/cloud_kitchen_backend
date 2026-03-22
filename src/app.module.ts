@@ -8,6 +8,8 @@ import { UserModule } from './user/user.module';
 import { AuthModule } from './auth/auth.module';
 import { RestaurantOperatingHoursModule } from './restaurant-operating-hours/restaurant-operating-hours.module';
 import { RestaurantModule } from './restaurant/restaurant.module';
+import { CuisineModule } from './cuisine/cuisine.module';
+import { DeliveryZonesModule } from './delivery-zones/delivery-zones.module';
 
 @Module({
   imports: [
@@ -18,6 +20,8 @@ import { RestaurantModule } from './restaurant/restaurant.module';
     AuthModule,
     RestaurantOperatingHoursModule,
     RestaurantModule,
+    CuisineModule,
+    DeliveryZonesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

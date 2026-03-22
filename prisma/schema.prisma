@@ -150,8 +150,8 @@ model DeliveryZones {
   id               String     @id @default(uuid())
   restaurantId     String
   restaurant       Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
-  minDistanceKm    String
-  maxDistanceKm    String
+  minDistanceKm    Float
+  maxDistanceKm    Float
   deliveryFee      Float
   estimatedTimeMin Int
   estimatedTimeMax Int

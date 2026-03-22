@@ -23,6 +23,6 @@ import { UserModule } from 'src/user/user.module';
   ],
   providers: [AuthService, JwtGuard],
   controllers: [AuthController],
-  exports: [JwtGuard],
+  exports: [JwtGuard, JwtModule],
 })
 export class AuthModule {}
