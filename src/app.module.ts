@@ -10,6 +10,7 @@ import { RestaurantOperatingHoursModule } from './restaurant-operating-hours/res
 import { RestaurantModule } from './restaurant/restaurant.module';
 import { CuisineModule } from './cuisine/cuisine.module';
 import { DeliveryZonesModule } from './delivery-zones/delivery-zones.module';
+import { MenuCategoryModule } from './menu-category/menu-category.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { DeliveryZonesModule } from './delivery-zones/delivery-zones.module';
     RestaurantModule,
     CuisineModule,
     DeliveryZonesModule,
+    MenuCategoryModule,
   ],
   controllers: [AppController],
   providers: [AppService],
