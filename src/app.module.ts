@@ -13,6 +13,7 @@ import { DeliveryZonesModule } from './delivery-zones/delivery-zones.module';
 import { MenuCategoryModule } from './menu-category/menu-category.module';
 import { FoodCategoryModule } from './food-category/food-category.module';
 import { MenuItemModule } from './menu-item/menu-item.module';
+import { CartModule } from './cart/cart.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { MenuItemModule } from './menu-item/menu-item.module';
     MenuCategoryModule,
     FoodCategoryModule,
     MenuItemModule,
+    CartModule,
   ],
   controllers: [AppController],
   providers: [AppService],
