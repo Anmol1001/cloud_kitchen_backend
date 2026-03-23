@@ -168,7 +168,7 @@ model MenuCategory {
   restaurant      Restaurant        @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
   name            String
   displayOrder    Int?
-  isActive        Boolean
+  isActive        Boolean?
   menuSubCategory MenuSubCategory[]
   menuItems       MenuItems[]
 
@@ -181,7 +181,7 @@ model MenuSubCategory {
   category     MenuCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   name         String
   displayOrder Int?
-  isActive     Boolean      @default(true)
+  isActive     Boolean?
   menuItems    MenuItems[]
 
   @@map("menu_subcategories")
@@ -193,8 +193,8 @@ model MenuItems {
   restaurant              Restaurant              @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
   categoryId              String
   category                MenuCategory            @relation(fields: [categoryId], references: [id], onDelete: Cascade)
-  subCategoryId           String
-  subCategory             MenuSubCategory         @relation(fields: [subCategoryId], references: [id], onDelete: Cascade)
+  subCategoryId           String?
+  subCategory             MenuSubCategory?         @relation(fields: [subCategoryId], references: [id], onDelete: Cascade)
   name                    String
   description             String?
   price                   Float
