@@ -51,7 +51,7 @@ model UserAddress {
   landmark    String?
   latitude    Float
   longitude   Float
-  isDefault   Boolean
+  isDefault   Boolean  @default(false)
   createdAt   DateTime @default(now())
   orders      Order[]
 
@@ -194,7 +194,7 @@ model MenuItems {
   categoryId              String
   category                MenuCategory            @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   subCategoryId           String?
-  subCategory             MenuSubCategory?         @relation(fields: [subCategoryId], references: [id], onDelete: Cascade)
+  subCategory             MenuSubCategory?        @relation(fields: [subCategoryId], references: [id], onDelete: Cascade)
   name                    String
   description             String?
   price                   Float
