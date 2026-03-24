@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "cart_items" ALTER COLUMN "unitPrice" SET DATA TYPE DOUBLE PRECISION;

@@ -29,7 +29,7 @@ export class JwtGuard implements CanActivate {
       });
 
       request.user = {
-        id: decoded.sub,
+        id: decoded.id,
         email: decoded.email,
       };
 
