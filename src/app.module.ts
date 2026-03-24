@@ -14,6 +14,11 @@ import { MenuCategoryModule } from './menu-category/menu-category.module';
 import { FoodCategoryModule } from './food-category/food-category.module';
 import { MenuItemModule } from './menu-item/menu-item.module';
 import { CartModule } from './cart/cart.module';
+import { UserAddressModule } from './user-address/user-address.module';
+import { UserAddressNoSpecController } from './user-address--no-spec/user-address--no-spec.controller';
+import { OrderService } from './order/order.service';
+import { OrderController } from './order/order.controller';
+import { OrderModule } from './order/order.module';
 
 @Module({
   imports: [
@@ -30,8 +35,10 @@ import { CartModule } from './cart/cart.module';
     FoodCategoryModule,
     MenuItemModule,
     CartModule,
+    UserAddressModule,
+    OrderModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [AppController, UserAddressNoSpecController, OrderController],
+  providers: [AppService, OrderService],
 })
 export class AppModule {}
