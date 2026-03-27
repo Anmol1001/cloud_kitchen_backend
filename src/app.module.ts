@@ -18,6 +18,7 @@ import { UserAddressModule } from './user-address/user-address.module';
 import { OrderService } from './order/order.service';
 import { OrderController } from './order/order.controller';
 import { OrderModule } from './order/order.module';
+import { DiscoveryModule } from './discovery/discovery.module';
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { OrderModule } from './order/order.module';
     CartModule,
     UserAddressModule,
     OrderModule,
+    DiscoveryModule,
   ],
   controllers: [AppController, OrderController],
   providers: [AppService, OrderService],
