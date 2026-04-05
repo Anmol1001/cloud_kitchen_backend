@@ -109,6 +109,7 @@ model Restaurant {
   carts                    Cart[]
   orders                   Order[]
   ratings                  Rating[]
+  coupons                  Coupon[]
 
   @@map("restaurants")
 }
@@ -295,6 +296,8 @@ model Coupon {
   description  String
   discountType DiscountedType
 
+  restaurantId      String?
+  restaurant        Restaurant?   @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
   discountValue     Float?
   minDiscountAmount Float?
   maxDiscountAmount Float?

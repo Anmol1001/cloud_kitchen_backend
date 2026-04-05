@@ -33,6 +33,7 @@ export class RestaurantService {
         },
         restaurantOperatingHours: true,
         deliveryZones: true,
+        coupons: true,
         menuCategory: {
           include: {
             menuSubCategory: true,
