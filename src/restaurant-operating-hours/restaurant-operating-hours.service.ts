@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { Prisma } from 'generated/prisma/client';
 import { DatabaseService } from 'src/database/database.service';
 import { CreateOperatingHoursDto } from './dto/create-operating-hours.dto';
 
@@ -32,21 +31,5 @@ export class RestaurantOperatingHoursService {
     return this.databaseService.restaurantOperatingHours.create({
       data: dto,
     });
-  }
-
-  async setRestaurantHours(
-    dto: Prisma.RestaurantOperatingHoursUncheckedCreateInput,
-  ) {
-    const { dayOfWeek, openTime, closeTime, isClosed, restaurantId } = dto;
-    const res = await this.databaseService.restaurantOperatingHours.create({
-      data: {
-        dayOfWeek,
-        openTime,
-        closeTime,
-        isClosed,
-        restaurantId,
-      },
-    });
-    return res;
   }
 }

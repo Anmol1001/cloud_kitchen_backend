@@ -200,7 +200,7 @@ export class OrderService {
       where: {
         restaurantId,
         minDistanceKm: { lte: distanceKm },
-        maxDistanceKm: { gt: distanceKm },
+        maxDistanceKm: { gte: distanceKm },
       },
       orderBy: { minDistanceKm: 'asc' },
     });

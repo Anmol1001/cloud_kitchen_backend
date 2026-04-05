@@ -149,6 +149,7 @@ export class CartService {
       await this.databaseService.cartItem.delete({
         where: { id: cartItemId },
       });
+      return;
     }
 
     const remaining = await this.databaseService.cartItem.count({
