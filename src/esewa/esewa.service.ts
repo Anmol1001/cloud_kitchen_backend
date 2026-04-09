@@ -69,7 +69,7 @@ export class EsewaService {
 
     const {
       transaction_uuid,
-      total_amount,
+      total_amount: _,
       status,
       signed_field_names,
       signature,
