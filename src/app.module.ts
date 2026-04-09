@@ -20,6 +20,9 @@ import { OrderController } from './order/order.controller';
 import { OrderModule } from './order/order.module';
 import { DiscoveryModule } from './discovery/discovery.module';
 import { CouponModule } from './coupon/coupon.module';
+import { EsewaService } from './esewa/esewa.service';
+import { EsewaController } from './esewa/esewa.controller';
+import { EsewaModule } from './esewa/esewa.module';
 
 @Module({
   imports: [
@@ -40,8 +43,9 @@ import { CouponModule } from './coupon/coupon.module';
     OrderModule,
     DiscoveryModule,
     CouponModule,
+    EsewaModule,
   ],
-  controllers: [AppController, OrderController],
-  providers: [AppService, OrderService],
+  controllers: [AppController, OrderController, EsewaController],
+  providers: [AppService, OrderService, EsewaService],
 })
 export class AppModule {}
