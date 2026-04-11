@@ -151,6 +151,99 @@ export class DiscoveryService {
     };
   }
 
+  async searchAll(dto: SearchDto) {
+    // Search restaurants
+    const restaurants = await this.databaseService.restaurant.findMany({
+      where: {
+        isActive: true,
+        ...(dto.query && {
+          name: { contains: dto.query, mode: 'insensitive' },
+        }),
+        ...(dto.cuisineId && {
+          restaurantCuisines: { some: { cuisineId: dto.cuisineId } },
+        }),
+        ...(dto.minRating && {
+          averageRating: { gte: dto.minRating },
+        }),
+      },
+      include: {
+        restaurantCuisines: { include: { cuisine: true } },
+        deliveryZones: true,
+      },
+    });
+
+    // Search menu items
+    const menuItems = await this.databaseService.menuItems.findMany({
+      where: {
+        isAvailable: true,
+        ...(dto.query && {
+          name: { contains: dto.query, mode: 'insensitive' },
+        }),
+        ...(dto.isVeg && { isVeg: true }),
+      },
+      include: {
+        restaurant: {
+          include: { deliveryZones: true },
+        },
+      },
+      take: 10,
+    });
+
+    // Attach distance to restaurants
+    let restaurantResults = restaurants.map((restaurant) => {
+      const distanceKm = this.haversineDistance(
+        dto.latitude,
+        dto.longitude,
+        restaurant.latitude,
+        restaurant.longitude,
+      );
+      const zone = restaurant.deliveryZones.find(
+        (z) => z.minDistanceKm <= distanceKm && z.maxDistanceKm > distanceKm,
+      );
+      return {
+        ...restaurant,
+        distanceKm: Math.round(distanceKm * 10) / 10,
+        deliveryFee: zone?.deliveryFee ?? null,
+        estimatedTimeMin: zone?.estimatedTimeMin ?? null,
+        estimatedTimeMax: zone?.estimatedTimeMax ?? null,
+        isDeliverable: !!zone,
+      };
+    });
+
+    // Apply veg filter to restaurants
+    if (dto.isVeg) {
+      const vegRestaurantIds = await this.getVegRestaurantIds();
+      restaurantResults = restaurantResults.filter((r) =>
+        vegRestaurantIds.includes(r.id),
+      );
+    }
+
+    // Attach distance to menu items
+    const menuItemResults = menuItems.map((item) => {
+      const distanceKm = this.haversineDistance(
+        dto.latitude,
+        dto.longitude,
+        item.restaurant.latitude,
+        item.restaurant.longitude,
+      );
+      return {
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        image_url: item.image_url,
+        isVeg: item.isVeg,
+        restaurantId: item.restaurant.id,
+        restaurantName: item.restaurant.name,
+        distanceKm: Math.round(distanceKm * 10) / 10,
+      };
+    });
+
+    return {
+      restaurants: restaurantResults,
+      menuItems: menuItemResults,
+    };
+  }
+
   // ── Food Categories with Items ───────────────────────────
   // This powers the "What's on your mind?" section
 
@@ -159,7 +252,7 @@ export class DiscoveryService {
       orderBy: { displayOrder: 'asc' },
       include: {
         menuItemsFoodCategories: {
-          take: 10, // only first 10 items per category
+          take: 10, // intentional — home screen preview only
           include: {
             menuItem: {
               select: {

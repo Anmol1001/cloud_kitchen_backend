@@ -19,6 +19,12 @@ export class DiscoveryController {
     return this.discoveryService.search(dto);
   }
 
+  // GET /discovery/search-all?latitude=...&longitude=...&query=momo&isVeg=true
+  @Get('search-all')
+  searchAll(@Query() dto: SearchDto) {
+    return this.discoveryService.searchAll(dto);
+  }
+
   // GET /discovery/food-categories
   @Get('food-categories')
   getFoodCategories() {
