@@ -20,6 +20,13 @@ export class DiscoveryService {
         },
         restaurantOperatingHours: true,
         deliveryZones: true,
+        coupons: {
+          // ← add this
+          where: {
+            isActive: true,
+            validUntil: { gte: new Date() },
+          },
+        },
       },
     });
 
@@ -87,6 +94,13 @@ export class DiscoveryService {
           include: { cuisine: true },
         },
         deliveryZones: true,
+        coupons: {
+          // ← add this
+          where: {
+            isActive: true,
+            validUntil: { gte: new Date() },
+          },
+        },
       },
     });
 
