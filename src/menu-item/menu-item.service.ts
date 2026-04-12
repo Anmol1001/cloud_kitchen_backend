@@ -127,4 +127,38 @@ export class MenuItemService {
       where: { id: existing.id },
     });
   }
+
+  // ── Search Menu Items ───────────────────────────────────
+
+  async searchInRestaurant(restaurantId: string, query: string) {
+    return this.databaseService.menuItems.findMany({
+      where: {
+        restaurantId,
+        isAvailable: true,
+        name: {
+          contains: query,
+          mode: 'insensitive',
+        },
+      },
+      include: {
+        category: true,
+        subCategory: true,
+      },
+      take: 20,
+    });
+  }
+
+  async getRestaurantPreview(restaurantId: string) {
+    return this.databaseService.menuItems.findMany({
+      where: {
+        restaurantId,
+        isAvailable: true,
+      },
+      include: {
+        category: true,
+      },
+      take: 12,
+      orderBy: { isBestseller: 'desc' }, // bestsellers first in preview
+    });
+  }
 }

@@ -6,6 +6,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import { MenuItemService } from './menu-item.service';
@@ -31,6 +32,21 @@ export class MenuItemController {
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.menuItemService.findOne(id);
+  }
+
+  // GET /menu-item/search/:restaurantId?query=momo
+  @Get('search/:restaurantId')
+  searchInRestaurant(
+    @Param('restaurantId') restaurantId: string,
+    @Query('query') query: string,
+  ) {
+    return this.menuItemService.searchInRestaurant(restaurantId, query ?? '');
+  }
+
+  // GET /menu-item/preview/:restaurantId
+  @Get('preview/:restaurantId')
+  getRestaurantPreview(@Param('restaurantId') restaurantId: string) {
+    return this.menuItemService.getRestaurantPreview(restaurantId);
   }
 
   // Protected
