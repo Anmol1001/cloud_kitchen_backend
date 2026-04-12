@@ -53,6 +53,7 @@ export class MenuItemService {
         menuItemsFoodCategories: {
           include: { foodCategory: true },
         },
+        menuItemDeals: true,
       },
     });
   }
