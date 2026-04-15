@@ -48,7 +48,7 @@ export class CartService {
       throw new BadRequestException({
         code: 'CART_RESTAURANT_CONFLICT',
         message:
-          'You already have items from another restaurant. Clear yout cart first.',
+          'You already have items from another restaurant. Clear your cart first.',
         existingRestaurantId: existingCart.restaurantId,
       });
     }
